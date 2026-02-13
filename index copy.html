@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From your idiot 🌸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 🌙 Animated Moon */
+.moon {
+    position: fixed;
+    top: 8%;
+    right: 8%;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle at 30% 30%, #fff, #e0e0e0 60%, #cfcfcf);
+    border-radius: 50%;
+    animation: glow 4s ease-in-out infinite alternate;
+    z-index: 1;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 40px rgba(255,255,255,0.5),
+                    0 0 80px rgba(255,255,255,0.3);
+    }
+    to {
+        box-shadow: 0 0 80px rgba(255,255,255,0.9),
+                    0 0 150px rgba(255,255,255,0.6);
+    }
+}
+
+.card {
+    text-align: center;
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.08);
+    box-shadow: 0 0 40px rgba(0,0,0,0.4);
+    transition: 1s ease;
+    z-index: 3;
+    width: 90%;
+    max-width: 500px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 15px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.yes {
+    background: white;
+    color: #333;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+}
+
+.no {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    position: relative;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom right, #141e30, #243b55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.5s ease;
+    z-index: 4;
+    overflow-y: auto;
+}
+
+.overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.final-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    line-height: 1.8;
+    max-width: 700px;
+    white-space: pre-line;
+}
+
+/* Bottom-left image */
+.corner-image {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 130px;
+    max-width: 30vw;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.overlay.show .corner-image {
+    opacity: 1;
+}
+
+/* Sakura petals */
+.petal {
+    position: fixed;
+    top: -10px;
+    width: 12px;
+    height: 12px;
+    background: radial-gradient(circle, pink 40%, #ffb6c1);
+    border-radius: 50% 70% 50% 70%;
+    opacity: 0.8;
+    animation: fall linear forwards;
+    z-index: 2;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) translateX(60px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 20px;
+    }
+
+    .final-text {
+        font-size: 18px;
+    }
+
+    .moon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .corner-image {
+        width: 90px;
+        bottom: 10px;
+        left: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="card">
+    <h1 id="title">Will you be my Valentine? 🌸</h1>
+    
+    <button class="yes" onclick="yesClicked()">Yes</button>
+    <button class="no" id="noBtn" onclick="noClicked()">No</button>
+</div>
+
+<div class="overlay" id="overlay">
+    <div class="final-text" id="typeText"></div>
+
+    <!-- Bottom Left Image -->
+    <img src="https://i.pinimg.com/736x/d9/22/9f/d9229f2fe634e06c82676b7bada9786c.jpg" 
+         class="corner-image">
+</div>
+
+<script>
+let noCount = 0;
+
+const responses = [
+    "achcha bhujchi...😑",
+    "toke hote bolsi naki 😒",
+    "Tor khobor ase 🙄",
+    "Hae bol nobu 🥲"
+];
+
+function noClicked() {
+    noCount++;
+    const noBtn = document.getElementById("noBtn");
+    const title = document.getElementById("title");
+
+    if (noCount <= 4) {
+        title.innerText = responses[noCount - 1];
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = Math.random() * 80 + "vw";
+        noBtn.style.top = Math.random() * 70 + "vh";
+        noBtn.style.transform = "scale(" + (1 - noCount * 0.15) + ")";
+    }
+
+    if (noCount > 4) {
+        noBtn.style.display = "none";
+        title.innerText = "Good choice 😉";
+    }
+}
+
+function yesClicked() {
+    document.querySelector(".card").style.opacity = "0";
+    document.getElementById("overlay").classList.add("show");
+    startTypewriter();
+    createPetals();
+}
+
+const message = `I know we have had our highs and lows this year 🌙✨
+
+But even after everything, we still haven’t lost touch.
+But now in this moment, I am gonna tell you sth for
+which you are free to hate me —
+
+you are the only girl I ever loved
+and saw my future with,,
+
+And that still hasn’t changed.
+
+Have a safe journey tomorrow, bestie.
+Happy Valentine’s Day(though this day doesnt matter XD) 🌸
+
+           - yuji(thanks for looking at this crappy website)`;
+
+function startTypewriter() {
+    let i = 0;
+    const speed = 35;
+    const textElement = document.getElementById("typeText");
+
+    function type() {
+        if (i < message.length) {
+            textElement.innerHTML += message.charAt(i);
+            i++;
+            setTimeout(type, speed);
+        }
+    }
+
+    type();
+}
+
+function createPetals() {
+    for (let i = 0; i < 50; i++) {
+        let petal = document.createElement("div");
+        petal.classList.add("petal");
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (Math.random() * 5 + 5) + "s";
+        petal.style.opacity = Math.random();
+        document.body.appendChild(petal);
+    }
+}
+</script>
+
+</body>
+</html>
